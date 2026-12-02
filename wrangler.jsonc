@@ -1,0 +1,9 @@
+{
+  "name": "forge10",
+  "compatibility_date": "2026-12-02",
+  // Static-assets-only Worker: no main script. `npm run build` writes the static export to ./out.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
