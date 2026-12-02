@@ -25,11 +25,8 @@ const space = Space_Grotesk({
   display: 'swap',
 });
 
-const siteUrl =
-  site.siteUrl ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000');
+// Set in src/content.ts. The localhost fallback only applies if siteUrl is left empty.
+const siteUrl = site.siteUrl || 'http://localhost:3000';
 
 const title = 'Forge10: resume nahi, kaam bolta hai';
 const description =

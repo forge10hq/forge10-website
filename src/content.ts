@@ -3,8 +3,11 @@
  * Change a value, save, and the page updates. No component edits needed.
  */
 export const site = {
-  /** Public URL of the deployed site, e.g. 'https://forge10.in'. Used for Open Graph links. */
-  siteUrl: '',
+  /**
+   * Public URL of the deployed site, no trailing slash. Used for Open Graph / share-preview links.
+   * The only place to change it: switch to the real domain (e.g. 'https://forge10.in') when it's live.
+   */
+  siteUrl: 'https://forge10.forge10hq.workers.dev',
 
   founder: {
     name: '[YOUR NAME]',

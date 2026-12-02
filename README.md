@@ -21,7 +21,7 @@ Every editable value is in **`src/content.ts`**. Change it, save, and the page u
 
 | Field | What it controls |
 |---|---|
-| `siteUrl` | Your live URL, e.g. `'https://forge10.in'`. Used for social share previews. Leave `''` on Vercel and it uses the Vercel URL. |
+| `siteUrl` | Your live URL, no trailing slash. Used for social share previews. Currently `'https://forge10.forge10hq.workers.dev'`; change it to the real domain once that's connected. |
 | `founder.name`, `founder.oneLiner` | The founder badge in section 07. |
 | `founder.photo` | Put a photo in `public/` (e.g. `public/founder.jpg`) and set `'/founder.jpg'`. `null` shows the placeholder. |
 | `contactEmail` | Every "Book a call", "Become a sponsor" and footer EMAIL link (`mailto:`). |
@@ -36,25 +36,40 @@ Other copy (headlines, section text) lives in the matching component in `src/com
 
 **Social preview image:** `public/og-image.png` (1200×630). Its source is `design/og-image.html`: edit it, open it in Chrome at 1200×630 and take a screenshot to regenerate.
 
-## Deploy free on Vercel
+## Deploy on Cloudflare Workers
 
-1. Push this folder to a GitHub repository (GitHub Desktop works, or `git remote add origin … && git push -u origin main`).
-2. Go to <https://vercel.com>, sign up with GitHub (the Hobby plan is free).
-3. Click **Add New… → Project**, pick the repository and click **Import**.
-4. Vercel detects Next.js. Leave every setting as it is and click **Deploy**.
-5. After about a minute you get a live URL like `forge10.vercel.app`. Every push to `main` redeploys automatically.
+The site deploys as a static-assets-only Worker (no server code). `wrangler.jsonc` sets the Worker name (`forge10`) and serves the `./out` folder that `npm run build` produces. Unknown URLs get `out/404.html`.
+
+### Automatic deploys from GitHub (Workers Builds)
+
+1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com) and go to **Workers & Pages → Create → Workers → Import a repository**.
+2. Connect GitHub if asked, then pick `forge10hq/forge10-website`.
+3. Use these build settings:
+   - **Project / Worker name:** `forge10` (must match `name` in `wrangler.jsonc`)
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+   - **Production branch:** `master`
+4. Click **Deploy**. The site goes live at `https://forge10.forge10hq.workers.dev`.
+5. From then on, every push to `master` rebuilds and redeploys. Build logs are under the Worker → **Deployments**.
+
+### Manual deploy (fallback)
+
+Use this if Workers Builds is down or you want to ship from your machine:
+
+```bash
+npm run build
+npx wrangler login     # first time only, opens the browser
+npx wrangler deploy
+```
+
+`npx wrangler deploy --dry-run` checks the config and lists the files without uploading anything.
 
 ### Add a custom domain later
 
-1. Buy a domain (Namecheap, GoDaddy, Cloudflare, Hostinger…).
-2. In Vercel: your project → **Settings → Domains** → enter `yourdomain.com` → **Add**. Accept the suggestion to also add `www.yourdomain.com`.
-3. Vercel shows the DNS records to create. At your domain registrar's DNS settings, add them, usually:
-   - an **A** record for `@` pointing to `76.76.21.21`
-   - a **CNAME** record for `www` pointing to `cname.vercel-dns.com`
-   (Use the exact values Vercel shows you; they can change.)
-4. Wait a few minutes (sometimes up to a few hours) until Vercel shows **Valid Configuration**. HTTPS is set up automatically.
-5. Set `siteUrl` in `src/content.ts` to `https://yourdomain.com` and push, so share previews use your domain.
+1. Add the domain to Cloudflare (**Add a domain** in the dashboard) and switch its nameservers at your registrar to the two Cloudflare gives you. Wait until it shows **Active**.
+2. Open the `forge10` Worker → **Settings → Domains & Routes → Add → Custom domain**, enter `yourdomain.com` (and `www.yourdomain.com` if you want it). Cloudflare creates the DNS records and the HTTPS certificate.
+3. Set `siteUrl` in `src/content.ts` to `https://yourdomain.com` and push, so share previews use your domain.
 
-### Netlify instead
+### Before launch
 
-New site → Import from Git → build command `npm run build`, publish directory `out`.
+The site currently tells search engines not to index it (`robots: { index: false, follow: false }` in `src/app/layout.tsx`), because placeholders are still in. Remove that line once the real content is in, then push.
