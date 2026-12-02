@@ -39,6 +39,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
+  // TEMPORARY: keep search engines out until placeholders are replaced. Remove before launch.
+  robots: { index: false, follow: false },
   icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
   openGraph: {
     type: 'website',
