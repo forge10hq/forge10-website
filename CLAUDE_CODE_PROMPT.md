@@ -22,7 +22,7 @@ Before writing code, list every section you found (there are: nav, hero, ticker,
 - **Next.js (latest, App Router) + TypeScript**
 - **Tailwind CSS** (put the design tokens below in the theme so classes stay readable)
 - **Motion** (`motion` package, the successor to Framer Motion) for animations
-- Fonts through `next/font/google`: **Bricolage Grotesque** (600, 800; headings), **Inter** (400, 500, 600; body), **JetBrains Mono** (500, 700; labels, chips, ledger), **Space Grotesk** (700; the FORGE10 wordmark only)
+- Fonts through `next/font/google`: **Bricolage Grotesque** (variable, `opsz` axis, `font-optical-sizing: auto`; headings and all body/UI text), **JetBrains Mono** (500, 700; labels, chips, ledger), **Space Grotesk** (700; the FORGE10 wordmark only)
 - No UI kits, no three.js, no heavy libraries. Static export must work (`output: 'export'`) so it can go on Vercel or Netlify for free.
 
 ## 3. Design tokens (copy exactly)

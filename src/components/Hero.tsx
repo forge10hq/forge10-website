@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -166,7 +166,7 @@ function BuilderCopy({ intro }: { intro: boolean }) {
 function HiringCopy() {
   return (
     <div className="flex flex-col gap-6">
-      <span className={kicker}>// for founders who are tired of google forms.</span>
+      <span className={kicker}>// for founders tired of reading resumes.</span>
       <h1 className={`${h1} text-[clamp(44px,6vw,80px)]`}>
         Hire people who&apos;ve{' '}
         <Highlight mode="load" delay={180}>
@@ -191,12 +191,42 @@ function HiringCopy() {
 
 const flipIn = { type: 'spring', stiffness: 260, damping: 20, delay: 0.17 } as const;
 const flipOut = { duration: 0.17, ease: [0.5, 0, 0.75, 0] } as const;
+// near-critically damped: heights glide to size without bouncing the page below
+const heightSpring = { type: 'spring', stiffness: 300, damping: 34 } as const;
 
-/** One face of the flip stack. Both faces share a grid cell; the inactive one is edge-on and inert. */
-function Face({ active, out, children }: { active: boolean; out: number; children: React.ReactNode }) {
+/** Live offsetHeight of the ref'd element; undefined until mounted. */
+function useHeight<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [h, setH] = useState<number>();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, h] as const;
+}
+
+/**
+ * One face of the flip stack. The active face sits in flow and sizes the stack; the inactive one
+ * is pulled out of flow (top-aligned in the same spot), edge-on and inert.
+ */
+function Face({
+  active,
+  out,
+  ref,
+  children,
+}: {
+  active: boolean;
+  out: number;
+  ref: React.Ref<HTMLDivElement>;
+  children: React.ReactNode;
+}) {
   return (
     <motion.div
-      className={`flex w-full justify-center [grid-area:1/1] [backface-visibility:hidden] ${active ? '' : 'pointer-events-none'}`}
+      ref={ref}
+      className={`flex w-full justify-center [backface-visibility:hidden] ${active ? 'relative' : 'pointer-events-none absolute inset-x-0 top-0'}`}
       initial={false}
       animate={active ? { rotateY: 0, opacity: 1 } : { rotateY: out, opacity: 0 }}
       transition={active ? flipIn : flipOut}
@@ -239,6 +269,12 @@ export function Hero() {
   const [intro, setIntro] = useState(true);
   const isB = aud === 'b';
   const reduced = useReducedMotion();
+
+  const [copyRef, copyH] = useHeight<HTMLDivElement>();
+  const [passRef, passH] = useHeight<HTMLDivElement>();
+  const [briefRef, briefH] = useHeight<HTMLDivElement>();
+  const stackH = isB ? passH : briefH;
+  const heightT = reduced ? { duration: 0 } : heightSpring;
 
   const pick = (a: Aud) => {
     if (a === aud) return;
@@ -284,18 +320,21 @@ export function Hero() {
       <div className="relative mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-6 pb-[88px] pt-[72px]">
         <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-[26px]">
           <Toggle isB={isB} pick={pick} />
-          <div className="relative">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={aud}
-                initial={{ opacity: 0, x: 18 }}
-                animate={{ opacity: 1, x: 0, transition: { type: 'spring', stiffness: 420, damping: 34, delay: 0.06 } }}
-                exit={{ opacity: 0, x: -18, transition: { duration: 0.14 } }}
-              >
-                {isB ? <BuilderCopy intro={intro} /> : <HiringCopy />}
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          {/* the two copies differ in height; glide between them instead of snapping the page */}
+          <motion.div initial={false} animate={{ height: copyH ?? 'auto' }} transition={heightT}>
+            <div ref={copyRef} className="relative">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.div
+                  key={aud}
+                  initial={{ opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0, transition: { type: 'spring', stiffness: 420, damping: 34, delay: 0.06 } }}
+                  exit={{ opacity: 0, x: -18, transition: { duration: 0.14 } }}
+                >
+                  {isB ? <BuilderCopy intro={intro} /> : <HiringCopy />}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
         </div>
 
         <div
@@ -304,13 +343,20 @@ export function Hero() {
           onPointerLeave={onLeave}
           className="flex min-w-0 flex-[1_1_340px] justify-center [perspective:1200px]"
         >
-          <motion.div className="grid w-full max-w-[384px] items-center" style={{ rotateX: srx, rotateY: sry, transformStyle: 'preserve-3d' }}>
-            <Face active={isB} out={-90}>
+          {/* sized to the active card (cards differ by ~40px); height animates across the flip */}
+          <motion.div
+            className="relative w-full max-w-[384px]"
+            style={{ rotateX: srx, rotateY: sry, transformStyle: 'preserve-3d' }}
+            initial={false}
+            animate={{ height: stackH ?? 'auto' }}
+            transition={heightT}
+          >
+            <Face active={isB} out={-90} ref={passRef}>
               <div className="drop-in w-full max-w-[384px]">
                 <BuilderPass />
               </div>
             </Face>
-            <Face active={!isB} out={90}>
+            <Face active={!isB} out={90} ref={briefRef}>
               <div className="w-full max-w-[384px] rotate-2">
                 <HiringBrief />
               </div>

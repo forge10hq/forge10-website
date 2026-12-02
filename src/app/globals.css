@@ -19,7 +19,7 @@
   /* "Arrows *" faces sit before next/font's metric fallback so "→" (missing from
      every Google subset) renders from a system font, as in the reference. */
   --font-display: 'Bricolage Grotesque', 'Arrows Sans', 'Bricolage Grotesque Fallback', sans-serif;
-  --font-sans: 'Inter', 'Arrows Sans', 'Inter Fallback', system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque', 'Arrows Sans', 'Bricolage Grotesque Fallback', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Arrows Mono', 'JetBrains Mono Fallback', monospace;
   --font-wordmark: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
 
@@ -81,6 +81,7 @@ body {
   background: #f4efe6;
   color: #16120f;
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
   overflow-x: clip;
 }
 @layer base {

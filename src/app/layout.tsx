@@ -1,20 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import { Bricolage_Grotesque, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import { site } from '@/content';
 import { MotionProvider } from '@/components/MotionProvider';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin', 'latin-ext'],
-  // Variable font with the optical-size axis, as in the reference (opsz 12..96, wght 600/800).
+  // Variable font (full wght range) with the optical-size axis: headings and body/UI text.
+  // font-optical-sizing: auto (globals.css) picks the text cut at small sizes.
   axes: ['opsz'],
   variable: '--font-bricolage',
-  display: 'swap',
-});
-const inter = Inter({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600'],
-  variable: '--font-inter',
   display: 'swap',
 });
 const jetbrains = JetBrains_Mono({
@@ -71,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${inter.variable} ${jetbrains.variable} ${space.variable}`}
+      className={`${bricolage.variable} ${jetbrains.variable} ${space.variable}`}
     >
       <body>
         <MotionProvider>{children}</MotionProvider>
