@@ -44,8 +44,8 @@ export function Nav() {
           scrolled ? 'py-[10px]' : 'py-4'
         }`}
       >
-        <a href="#top" className="flex items-center gap-2" aria-label="Forge10 home">
-          <Logo />
+        <a href="#top" className="logo-hover flex items-center gap-2" aria-label="Forge10 home">
+          <Logo animated />
           <span className="font-wordmark text-[24px] font-bold tracking-[-0.04em]">
             FORGE<span className="ml-[2px] bg-ember px-[3px]">10</span>
           </span>

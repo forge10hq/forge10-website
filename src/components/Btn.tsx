@@ -1,11 +1,14 @@
 'use client';
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, MouseEvent, ReactNode } from 'react';
+import { burstFromEvent } from './sparks';
 
 type Props = {
   href: string;
   children: ReactNode;
   /** resting hard-shadow offset in px (0 = none) */
   sh?: number;
+  /** throw ember sparks from the click point */
+  spark?: boolean;
   className?: string;
   style?: CSSProperties;
   ariaLabel?: string;
@@ -13,12 +16,16 @@ type Props = {
 };
 
 /** A neo-brutalist link button: lifts on hover, sinks into its shadow on press. */
-export function Btn({ href, children, sh = 0, className = '', style, ariaLabel, onClick }: Props) {
+export function Btn({ href, children, sh = 0, spark, className = '', style, ariaLabel, onClick }: Props) {
+  const handle = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (spark) burstFromEvent(e);
+    onClick?.();
+  };
   return (
     <a
       href={href}
       aria-label={ariaLabel}
-      onClick={onClick}
+      onClick={handle}
       className={`nb border-2 border-ink rounded-btn ${className}`}
       style={{ ['--sh' as string]: `${sh}px`, ...style }}
     >

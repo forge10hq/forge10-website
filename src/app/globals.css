@@ -122,9 +122,7 @@ a:hover {
    Hover lifts 2px and grows the shadow 2px; press sinks into the shadow. */
 .nb,
 .lift {
-  --sh: 0px;
-  --shc: #16120f;
-  box-shadow: var(--sh) var(--sh) 0 var(--shc);
+  box-shadow: var(--sh, 0px) var(--sh, 0px) 0 var(--shc, #16120f);
   transition:
     transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -140,12 +138,12 @@ a:hover {
   .nb:hover,
   .lift:hover {
     transform: translate(-2px, -2px);
-    box-shadow: calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--shc);
+    box-shadow: calc(var(--sh, 0px) + 2px) calc(var(--sh, 0px) + 2px) 0 var(--shc, #16120f);
   }
 }
 .nb:active {
-  transform: translate(max(var(--sh), 2px), max(var(--sh), 2px));
-  box-shadow: 0 0 0 var(--shc);
+  transform: translate(max(var(--sh, 0px), 2px), max(var(--sh, 0px), 2px));
+  box-shadow: 0 0 0 var(--shc, #16120f);
   transition-duration: 60ms;
 }
 
@@ -191,6 +189,7 @@ a:hover {
 .hot {
   position: relative;
   display: inline-block;
+  isolation: isolate;
 }
 .hot::before {
   content: attr(data-text);
@@ -203,6 +202,7 @@ a:hover {
     0 0 90px rgba(255, 91, 31, 0.7);
   animation: glow 3.2s ease-in-out infinite;
   pointer-events: none;
+  z-index: -1;
   will-change: opacity;
 }
 
@@ -263,6 +263,143 @@ a:hover {
 
 }
 
+/* ── Logo: sparks draw + flicker in, bar pulses once ─────────────────── */
+@keyframes spark-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.2;
+  }
+  75% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes bar-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.18, 1.35);
+    opacity: 0.75;
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.6;
+  }
+}
+.logo-anim .logo-spark {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: spark-draw 520ms ease-out forwards;
+}
+.logo-anim .logo-spark:nth-child(1) {
+  animation-delay: 150ms;
+}
+.logo-anim .logo-spark:nth-child(2) {
+  animation-delay: 330ms;
+}
+.logo-anim .logo-spark:nth-child(3) {
+  animation-delay: 510ms;
+}
+.logo-anim .logo-bar,
+.logo-anim .logo-bar-hover {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo-anim .logo-bar {
+  animation: bar-pulse 500ms ease-in-out 900ms both;
+}
+@media (hover: hover) {
+  .logo-hover:hover .logo-sparks-hover {
+    animation: flicker 420ms steps(4, jump-none) 1;
+  }
+  .logo-hover:hover .logo-bar-hover {
+    animation: bar-pulse 480ms ease-in-out 1;
+  }
+}
+
+/* ── Highlighter draw ────────────────────────────────────────────────── */
+@keyframes hl-draw {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+.hl-wait {
+  background-size: 0% 100%;
+}
+.hl-draw {
+  animation: hl-draw 620ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* ── Hero load: words rise, Builder Pass drops in ────────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  display: inline-block;
+  animation: rise 520ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-160px) rotate(-9deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(14px) rotate(1deg);
+  }
+  65% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+  82% {
+    transform: translateY(2px) rotate(-1.6deg);
+  }
+  100% {
+    transform: rotate(-2deg);
+  }
+}
+.drop-in {
+  transform: rotate(-2deg);
+  animation: drop 900ms cubic-bezier(0.3, 0.7, 0.4, 1) 250ms both;
+}
+
 /* ── Reduced motion: everything in its final state ───────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -270,6 +407,13 @@ a:hover {
   }
   .marquee-track,
   .chip-pulse,
+  .logo-anim .logo-spark,
+  .logo-anim .logo-bar,
+  .logo-hover:hover .logo-sparks-hover,
+  .logo-hover:hover .logo-bar-hover,
+  .hl-draw,
+  .rise,
+  .drop-in,
   .cursor,
   .dots span,
   .hot::before {
@@ -277,6 +421,13 @@ a:hover {
   }
   .hot::before {
     opacity: 0.5;
+  }
+  .logo-anim .logo-spark {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .hl-wait {
+    background-size: 100% 100%;
   }
   .dots span {
     opacity: 1;
@@ -289,16 +440,4 @@ a:hover {
   .ticket:hover .stub {
     transform: none;
   }
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
