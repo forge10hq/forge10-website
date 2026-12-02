@@ -1,5 +1,14 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState, type PointerEvent } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import { site, mailto } from '@/content';
 import { Btn, primaryCta, secondaryCta } from './Btn';
 import { Highlight } from './Highlight';
@@ -13,7 +22,10 @@ const barcode = [
 
 function BuilderPass() {
   return (
-    <div className="w-full max-w-[380px] -rotate-2 overflow-hidden rounded-badge border-2 border-ink bg-card font-mono shadow-hard-8">
+    <div
+      className="lift w-full max-w-[380px] overflow-hidden rounded-badge border-2 border-ink bg-card font-mono"
+      style={{ ['--sh' as string]: '8px' }}
+    >
       <div className="flex justify-between border-b-2 border-ink bg-ember px-5 py-[14px] text-[13px] font-bold">
         <span>FORGE10 / BUILDER PASS</span>
         <span>S{site.season.number}</span>
@@ -32,7 +44,22 @@ function BuilderPass() {
           <Field k="COLLEGE" v="Any" />
           <Field k="CGPA" v="Doesn't matter" />
           <Field k="RESUME" v="Not needed" />
-          <Field k="STATUS" v="Forging…" />
+          <Field
+            k="STATUS"
+            v={
+              <>
+                <span className="sr-only">Forging…</span>
+                <span aria-hidden="true">
+                  Forging
+                  <span className="dots">
+                    <span>.</span>
+                    <span>.</span>
+                    <span>.</span>
+                  </span>
+                </span>
+              </>
+            }
+          />
         </div>
         <div className="flex items-center justify-between border-t-2 border-dashed border-ink pt-[14px]">
           <svg width="150" height="34" viewBox="0 0 150 34" aria-hidden="true">
@@ -69,7 +96,10 @@ function Row({ k, v, last, hot }: { k: string; v: string; last?: boolean; hot?: 
 
 function HiringBrief() {
   return (
-    <div className="w-full max-w-[380px] rotate-2 overflow-hidden rounded-badge border-2 border-ink bg-card font-mono shadow-hard-8">
+    <div
+      className="lift w-full max-w-[380px] overflow-hidden rounded-badge border-2 border-ink bg-card font-mono"
+      style={{ ['--sh' as string]: '8px' }}
+    >
       <div className="flex justify-between bg-ink px-5 py-[14px] text-[13px] font-bold text-paper">
         <span>FORGE10 / HIRING BRIEF</span>
         <span>#001</span>
@@ -89,21 +119,40 @@ const kicker = 'font-mono text-[15px] font-medium';
 const lede = 'm-0 max-w-[590px] text-[20px] leading-[1.55] text-body';
 const h1 = 'm-0 font-display font-extrabold leading-[0.95] tracking-[-0.035em]';
 
-function BuilderCopy() {
+/** Splits text into words that rise in on load, staggered. */
+function Words({ text, from, intro }: { text: string; from: number; intro: boolean }) {
+  const words = text.split(' ');
+  return (
+    <>
+      {words.map((w, i) => (
+        <span key={i}>
+          <span className={intro ? 'rise' : undefined} style={intro ? { animationDelay: `${120 + (from + i) * 60}ms` } : undefined}>
+            {w}
+          </span>
+          {i < words.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </>
+  );
+}
+
+function BuilderCopy({ intro }: { intro: boolean }) {
   return (
     <div className="flex flex-col gap-6">
       <span className={kicker}>// resume nahi, kaam bolta hai.</span>
       <h1 className={`${h1} text-[clamp(44px,6.2vw,84px)]`}>
-        Skip the resume.
+        <Words text="Skip the resume." from={0} intro={intro} />
         <br />
-        <Highlight>Ship the work.</Highlight>
+        <Highlight mode="load" delay={intro ? 620 : 180}>
+          <Words text="Ship the work." from={3} intro={intro} />
+        </Highlight>
       </h1>
       <p className={lede}>
         Solve a real problem from a real startup. If you&apos;re in the top 10, you go straight to an interview.
         Nobody asks your CGPA. Nobody asks for a referral.
       </p>
       <div className="flex flex-wrap gap-[14px]">
-        <Btn href="#join" sh={5} className={primaryCta}>
+        <Btn href="#join" sh={5} spark className={primaryCta}>
           Join as a builder
         </Btn>
         <Btn href="#season" className={secondaryCta}>
@@ -119,14 +168,17 @@ function HiringCopy() {
     <div className="flex flex-col gap-6">
       <span className={kicker}>// for founders who are tired of google forms.</span>
       <h1 className={`${h1} text-[clamp(44px,6vw,80px)]`}>
-        Hire people who&apos;ve <Highlight>already done the job.</Highlight>
+        Hire people who&apos;ve{' '}
+        <Highlight mode="load" delay={180}>
+          already done the job.
+        </Highlight>
       </h1>
       <p className={lede}>
         Tell us the role. We turn it into a hackathon on a real problem from your product, run it, judge it, and
         hand you a top-10 shortlist.
       </p>
       <div className="flex flex-wrap gap-[14px]">
-        <Btn href={mailto} sh={5} className={primaryCta}>
+        <Btn href={mailto} sh={5} spark className={primaryCta}>
           Book a call
         </Btn>
         <Btn href="#startups" className={secondaryCta}>
@@ -137,49 +189,133 @@ function HiringCopy() {
   );
 }
 
+const flipIn = { type: 'spring', stiffness: 260, damping: 20, delay: 0.17 } as const;
+const flipOut = { duration: 0.17, ease: [0.5, 0, 0.75, 0] } as const;
+
+/** One face of the flip stack. Both faces share a grid cell; the inactive one is edge-on and inert. */
+function Face({ active, out, children }: { active: boolean; out: number; children: React.ReactNode }) {
+  return (
+    <motion.div
+      className={`flex w-full justify-center [grid-area:1/1] [backface-visibility:hidden] ${active ? '' : 'pointer-events-none'}`}
+      initial={false}
+      animate={active ? { rotateY: 0, opacity: 1 } : { rotateY: out, opacity: 0 }}
+      transition={active ? flipIn : flipOut}
+      aria-hidden={!active}
+      inert={!active}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function Toggle({ isB, pick }: { isB: boolean; pick: (a: Aud) => void }) {
+  const tab = 'relative min-h-[44px] cursor-pointer border-none bg-transparent px-[18px] py-3 transition-colors duration-200';
+  const pill = <motion.span layoutId="aud-pill" className="absolute inset-0 bg-ink" transition={{ type: 'spring', stiffness: 520, damping: 38 }} />;
+  return (
+    <div
+      role="group"
+      aria-label="Choose who you are"
+      className="flex self-start overflow-hidden rounded-btn border-2 border-ink bg-card font-mono text-[14px] font-bold"
+    >
+      <button type="button" aria-pressed={isB} onClick={() => pick('b')} className={`${tab} ${isB ? 'text-paper' : 'text-ink'}`}>
+        {isB && pill}
+        <span className="relative">I&apos;m a builder</span>
+      </button>
+      <button
+        type="button"
+        aria-pressed={!isB}
+        onClick={() => pick('s')}
+        className={`${tab} border-0 border-l-2 border-solid border-ink ${!isB ? 'text-paper' : 'text-ink'}`}
+      >
+        {!isB && pill}
+        <span className="relative">I&apos;m hiring</span>
+      </button>
+    </div>
+  );
+}
+
 export function Hero() {
   const [aud, setAud] = useState<Aud>('b');
+  const [intro, setIntro] = useState(true);
   const isB = aud === 'b';
+  const reduced = useReducedMotion();
+
+  const pick = (a: Aud) => {
+    if (a === aud) return;
+    setIntro(false);
+    setAud(a);
+  };
+
+  // graph paper drifts slowly with scroll
+  const { scrollY } = useScroll();
+  const gridY = useTransform(scrollY, (v) => (reduced ? 0 : -Math.min(v * 0.12, 96)));
+
+  // Builder Pass tilts toward the cursor (desktop, fine pointer only)
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 220, damping: 18 });
+  const sry = useSpring(ry, { stiffness: 220, damping: 18 });
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduced || e.pointerType !== 'mouse' || !tiltRef.current) return;
+    const r = tiltRef.current.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    ry.set(Math.max(-6, Math.min(6, px * 12)));
+    rx.set(Math.max(-6, Math.min(6, -py * 12)));
+  };
+  const onLeave = () => {
+    rx.set(0);
+    ry.set(0);
+  };
 
   return (
-    <section
-      id="top"
-      className="border-b-2 border-ink bg-paper"
-      style={{
-        backgroundImage:
-          'linear-gradient(#E4DCCE 1px, transparent 1px), linear-gradient(90deg, #E4DCCE 1px, transparent 1px)',
-        backgroundSize: '32px 32px',
-      }}
-    >
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-6 pb-[88px] pt-[72px]">
+    <section id="top" className="relative overflow-hidden border-b-2 border-ink bg-paper">
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 bottom-[-96px]"
+        style={{
+          y: gridY,
+          backgroundImage:
+            'linear-gradient(#E4DCCE 1px, transparent 1px), linear-gradient(90deg, #E4DCCE 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+        }}
+      />
+      <div className="relative mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-6 pb-[88px] pt-[72px]">
         <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-[26px]">
-          <div
-            role="group"
-            aria-label="Choose who you are"
-            className="flex self-start overflow-hidden rounded-btn border-2 border-ink bg-card font-mono text-[14px] font-bold"
-          >
-            <button
-              type="button"
-              aria-pressed={isB}
-              onClick={() => setAud('b')}
-              className={`min-h-[44px] cursor-pointer border-none px-[18px] py-3 ${isB ? 'bg-ink text-paper' : 'bg-card text-ink'}`}
-            >
-              I&apos;m a builder
-            </button>
-            <button
-              type="button"
-              aria-pressed={!isB}
-              onClick={() => setAud('s')}
-              className={`min-h-[44px] cursor-pointer border-0 border-l-2 border-solid border-ink px-[18px] py-3 ${!isB ? 'bg-ink text-paper' : 'bg-card text-ink'}`}
-            >
-              I&apos;m hiring
-            </button>
+          <Toggle isB={isB} pick={pick} />
+          <div className="relative">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.div
+                key={aud}
+                initial={{ opacity: 0, x: 18 }}
+                animate={{ opacity: 1, x: 0, transition: { type: 'spring', stiffness: 420, damping: 34, delay: 0.06 } }}
+                exit={{ opacity: 0, x: -18, transition: { duration: 0.14 } }}
+              >
+                {isB ? <BuilderCopy intro={intro} /> : <HiringCopy />}
+              </motion.div>
+            </AnimatePresence>
           </div>
-          {isB ? <BuilderCopy /> : <HiringCopy />}
         </div>
 
-        <div className="flex min-w-0 flex-[1_1_340px] justify-center">
-          {isB ? <BuilderPass /> : <HiringBrief />}
+        <div
+          ref={tiltRef}
+          onPointerMove={onMove}
+          onPointerLeave={onLeave}
+          className="flex min-w-0 flex-[1_1_340px] justify-center [perspective:1200px]"
+        >
+          <motion.div className="grid w-full max-w-[384px] items-center" style={{ rotateX: srx, rotateY: sry, transformStyle: 'preserve-3d' }}>
+            <Face active={isB} out={-90}>
+              <div className="drop-in w-full max-w-[384px]">
+                <BuilderPass />
+              </div>
+            </Face>
+            <Face active={!isB} out={90}>
+              <div className="w-full max-w-[384px] rotate-2">
+                <HiringBrief />
+              </div>
+            </Face>
+          </motion.div>
         </div>
       </div>
     </section>
