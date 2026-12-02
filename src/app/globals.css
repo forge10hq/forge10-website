@@ -1,0 +1,304 @@
+@import 'tailwindcss';
+
+/* ── Design tokens (from design-reference.dc.html) ───────────────────── */
+@theme inline {
+  --color-paper: #f4efe6;
+  --color-paper-2: #ebe4d8;
+  --color-card: #fffdf8;
+  --color-ink: #16120f;
+  --color-body: #3f3833;
+  --color-muted: #5b534c;
+  --color-grid: #e4dcce;
+  --color-hairline: #d9d0c2;
+  --color-stone: #a39a8f; /* dashed placeholder border */
+  --color-ember: #ff5b1f;
+  --color-ash: #a8a29e; /* struck-out judge lines on ink */
+  --color-smoke: #d6cfc5; /* body text on ink */
+  --color-soot: #3a332e; /* footer rule */
+
+  /* "Arrows *" faces sit before next/font's metric fallback so "→" (missing from
+     every Google subset) renders from a system font, as in the reference. */
+  --font-display: 'Bricolage Grotesque', 'Arrows Sans', 'Bricolage Grotesque Fallback', sans-serif;
+  --font-sans: 'Inter', 'Arrows Sans', 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Arrows Mono', 'JetBrains Mono Fallback', monospace;
+  --font-wordmark: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
+
+  --radius-chip: 4px;
+  --radius-btn: 6px;
+  --radius-card: 8px;
+  --radius-badge: 10px;
+
+  --shadow-hard-3: 3px 3px 0 #16120f;
+  --shadow-hard-4: 4px 4px 0 #16120f;
+  --shadow-hard-5: 5px 5px 0 #16120f;
+  --shadow-hard-6: 6px 6px 0 #16120f;
+  --shadow-hard-8: 8px 8px 0 #16120f;
+  --shadow-ember-8: 8px 8px 0 #ff5b1f;
+}
+
+@font-face {
+  font-family: 'Arrows Mono';
+  font-weight: 100 600;
+  src: local('Menlo-Regular'), local('Consolas'), local('DejaVuSansMono');
+  unicode-range: U+2190-21FF;
+}
+@font-face {
+  font-family: 'Arrows Mono';
+  font-weight: 601 900;
+  src: local('Menlo-Bold'), local('Consolas-Bold'), local('DejaVuSansMono-Bold');
+  unicode-range: U+2190-21FF;
+}
+@font-face {
+  font-family: 'Arrows Sans';
+  font-weight: 100 500;
+  src: local('LucidaGrande'), local('SegoeUISymbol'), local('DejaVuSans');
+  unicode-range: U+2190-21FF;
+}
+@font-face {
+  font-family: 'Arrows Sans';
+  font-weight: 501 900;
+  src: local('LucidaGrande-Bold'), local('SegoeUISymbol'), local('DejaVuSans-Bold');
+  unicode-range: U+2190-21FF;
+}
+
+/* ── Base (mirrors the reference's <helmet> rules) ───────────────────── */
+/* The reference uses browser-default box sizing (content-box): max-width 1200px
+   is the content width, paddings sit outside. Undo Tailwind's border-box reset. */
+*,
+::before,
+::after {
+  box-sizing: revert;
+}
+html {
+  /* reference has no line-height reset: undo Tailwind preflight's 1.5 */
+  line-height: normal;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #f4efe6;
+  color: #16120f;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+@layer base {
+a {
+  color: #16120f;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+}
+
+:focus-visible {
+  outline: 2px solid #16120f;
+  outline-offset: 3px;
+}
+.on-ink :focus-visible {
+  outline-color: #f4efe6;
+}
+.on-ink .on-paper :focus-visible {
+  outline-color: #16120f;
+}
+
+@layer components {
+/* ── Highlighter ─────────────────────────────────────────────────────── */
+.hl {
+  background-image: linear-gradient(transparent 56%, #ff5b1f 56%);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  padding: 0 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ── Neo-brutalist press: buttons and cards ──────────────────────────────
+   --sh = resting shadow offset, --shc = shadow colour.
+   Hover lifts 2px and grows the shadow 2px; press sinks into the shadow. */
+.nb,
+.lift {
+  --sh: 0px;
+  --shc: #16120f;
+  box-shadow: var(--sh) var(--sh) 0 var(--shc);
+  transition:
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nb {
+  display: inline-block;
+  cursor: pointer;
+}
+.nb:hover {
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .nb:hover,
+  .lift:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--shc);
+  }
+}
+.nb:active {
+  transform: translate(max(var(--sh), 2px), max(var(--sh), 2px));
+  box-shadow: 0 0 0 var(--shc);
+  transition-duration: 60ms;
+}
+
+/* ── Ticker marquee ──────────────────────────────────────────────────── */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ── Block cursor for typed labels ───────────────────────────────────── */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+/* ── Footer "10": hot metal glow (opacity-only pulse on a blurred copy) ─ */
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+.hot {
+  position: relative;
+  display: inline-block;
+}
+.hot::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  text-shadow:
+    0 0 18px #ff5b1f,
+    0 0 48px #ff5b1f,
+    0 0 90px rgba(255, 91, 31, 0.7);
+  animation: glow 3.2s ease-in-out infinite;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* ── Season 01 chip: slow pulse ──────────────────────────────────────── */
+@keyframes chip-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+.chip-pulse {
+  animation: chip-pulse 2.4s ease-in-out infinite;
+}
+
+/* ── Forging… dots ───────────────────────────────────────────────────── */
+@keyframes dot {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  30%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.dots span {
+  animation: dot 1.4s infinite;
+}
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ── Season 01 ticket stub (reference: moves below under 720px) ──────── */
+.stub {
+  transform-origin: 0 0;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@media (hover: hover) {
+  .ticket:hover .stub {
+    transform: translateX(6px) rotate(2deg);
+  }
+}
+@media (max-width: 720px) {
+  .stub {
+    border-left: none !important;
+    border-top: 2px dashed #16120f !important;
+  }
+}
+
+}
+
+/* ── Reduced motion: everything in its final state ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .chip-pulse,
+  .cursor,
+  .dots span,
+  .hot::before {
+    animation: none !important;
+  }
+  .hot::before {
+    opacity: 0.5;
+  }
+  .dots span {
+    opacity: 1;
+  }
+  .nb,
+  .lift,
+  .stub {
+    transition: none;
+  }
+  .ticket:hover .stub {
+    transform: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
