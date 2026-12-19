@@ -1,8 +1,10 @@
-# Forge10
+# Forge10 website
 
-Where talent is forged. *Resume nahi, kaam bolta hai.*
+Hire on real work, not resumes. **AI work-trials for Indian startups.**
 
-Next.js (App Router) + TypeScript + Tailwind CSS v4 + Motion. Builds to a fully static site in `out/`.
+The marketing site for Forge10. Next.js (App Router, static export) + TypeScript + Tailwind CSS v4 + Motion, with
+Lenis for smooth scrolling. Builds to a fully static site in `out/`, served by the Cloudflare Worker
+`forge10-website`.
 
 ## Run it locally
 
@@ -17,59 +19,69 @@ npm start          # serve ./out locally to check the production build
 
 ## Edit the content
 
-Every editable value is in **`src/content.ts`**. Change it, save, and the page updates.
+All copy and every editable value live in **`src/content.ts`**. Change it, save, and the page updates.
 
 | Field | What it controls |
 |---|---|
-| `siteUrl` | Your live URL, no trailing slash. Used for social share previews. Currently `'https://forge10.forge10hq.workers.dev'`; change it to the real domain once that's connected. |
-| `founder.name`, `founder.oneLiner` | The founder badge in section 07. |
-| `founder.photo` | Put a photo in `public/` (e.g. `public/founder.jpg`) and set `'/founder.jpg'`. `null` shows the placeholder. |
-| `contactEmail` | Every "Book a call", "Become a sponsor" and footer EMAIL link (`mailto:`). |
-| `pricing.pilotHackathon`, `pricing.perHire` | The ledger in section 04. |
-| `links.*` | Discord, WhatsApp, Instagram, LinkedIn, X. Paste full URLs (`https://…`). |
-| `city` | Footer: "Made with chai in …". |
-| `season.hackathon.*` | The Season 01 ticket: name, startup, role, qualifier date, final city, prize sponsor. |
-| `sponsors` | Empty shows three dashed "Your logo here" boxes. Add `{ name, logo: '/sponsors/acme.svg', url }` entries (logos go in `public/sponsors/`). |
-| `faqs` | The FAQ questions and answers, in order. The first one starts open. |
+| `siteUrl` | The live URL, no trailing slash. Used for the canonical link, share previews, `robots.txt` and `sitemap.xml`. |
+| `contactEmail` | Every email link (`forge10hq@gmail.com`). The site stays anonymous: no personal names, emails or profiles. |
+| `links.demo` | Where every "Try the demo" button goes. |
+| `links.linkedin` | The company LinkedIn page. |
+| `meta` | Page title and description (search results and share previews). |
+| `hero`, `problem`, `how`, `scoring`, `audience`, `pilot`, `footer` | The copy for each scene, in page order. |
+| `marquee` | The keywords in the scrolling strip. |
+| `demoShortlist` | The animated shortlist mock. Fictional data copied from the demo role in the app; always shown with a "demo · fictional candidates" label. |
 
-Other copy (headlines, section text) lives in the matching component in `src/components/`.
+**Honesty rule:** no invented customers, logos, testimonials, traction numbers or "trusted by" lines.
 
-**Social preview image:** `public/og-image.png` (1200×630). Its source is `design/og-image.html`: edit it, open it in Chrome at 1200×630 and take a screenshot to regenerate.
+**Social preview image:** `public/og-image.png` (1200×630). Its source is `design/og-image.html`: edit it, render it
+at 1200×630 and screenshot it to regenerate. `public/favicon-32.png` and `public/apple-touch-icon.png` are renders of
+`public/favicon.svg`.
+
+## How the page is built
+
+| Scene | Component | Motion |
+|---|---|---|
+| Header | `Header.tsx` | Fixed, shrinks after 40px, ember scroll-progress bar |
+| Hero (dark) | `Hero.tsx` | CSS word rise on first paint, anvil with canvas sparks (`fx/SparkField.tsx`), parallax, magnetic CTAs |
+| Keyword strip | `Marquee.tsx` | CSS marquee |
+| 01 The problem (light) | `Problem.tsx` | Statement lights up word by word on scroll (`fx/ScrollWords.tsx`), big counters scale in |
+| 02 How it works (dark) | `HowItWorks.tsx`, `Mocks.tsx`, `ShortlistShowcase.tsx` | Desktop: pinned scroll story, steps light up, line draws, product mocks swap. Phones: vertical timeline. Ends with the animated top-10 shortlist |
+| 03 The scoring (light) | `Scoring.tsx` | Weights count up, bars grow |
+| 04 Who it is for (dark) | `Audience.tsx` | Clip-path scene reveal, staggered cards |
+| 05 Free pilot (light) | `Pilot.tsx` | Counters, magnetic CTAs |
+| Footer (dark) | `Footer.tsx` | Wordmark letters rise, hot "10" with sparks |
+
+Site-wide: Lenis smooth scrolling (`fx/SmoothScroll.tsx`) and a custom cursor on desktop (`fx/Cursor.tsx`).
+With `prefers-reduced-motion: reduce`, smooth scrolling, the cursor, sparks, marquee, counters, parallax and
+word reveals are all off and everything shows in its final state.
 
 ## Deploy on Cloudflare Workers
 
-The site deploys as a static-assets-only Worker (no server code). `wrangler.jsonc` sets the Worker name (`forge10`) and serves the `./out` folder that `npm run build` produces. Unknown URLs get `out/404.html`.
-
-### Automatic deploys from GitHub (Workers Builds)
-
-1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com) and go to **Workers & Pages → Create → Workers → Import a repository**.
-2. Connect GitHub if asked, then pick `forge10hq/forge10-website`.
-3. Use these build settings:
-   - **Project / Worker name:** `forge10` (must match `name` in `wrangler.jsonc`)
-   - **Build command:** `npm run build`
-   - **Deploy command:** `npx wrangler deploy`
-   - **Production branch:** `master`
-4. Click **Deploy**. The site goes live at `https://forge10.forge10hq.workers.dev`.
-5. From then on, every push to `master` rebuilds and redeploys. Build logs are under the Worker → **Deployments**.
-
-### Manual deploy (fallback)
-
-Use this if Workers Builds is down or you want to ship from your machine:
+The site deploys as a static-assets-only Worker (no server code). `wrangler.jsonc` names the Worker
+**`forge10-website`** (it must match the live Worker) and serves `./out`. Unknown URLs get `out/404.html`.
+`public/_headers` adds security headers and long caching for hashed assets.
 
 ```bash
 npm run build
 npx wrangler login     # first time only, opens the browser
+npx wrangler deploy --dry-run   # optional: checks the config and lists files without uploading
 npx wrangler deploy
 ```
 
-`npx wrangler deploy --dry-run` checks the config and lists the files without uploading anything.
+The site goes live at `https://forge10-website.forge10hq.workers.dev`.
+
+If the Worker is connected to GitHub (Workers Builds), pushing to `master` deploys instead. Check the Worker's
+**Settings → Builds** in the Cloudflare dashboard before pushing.
 
 ### Add a custom domain later
 
-1. Add the domain to Cloudflare (**Add a domain** in the dashboard) and switch its nameservers at your registrar to the two Cloudflare gives you. Wait until it shows **Active**.
-2. Open the `forge10` Worker → **Settings → Domains & Routes → Add → Custom domain**, enter `yourdomain.com` (and `www.yourdomain.com` if you want it). Cloudflare creates the DNS records and the HTTPS certificate.
-3. Set `siteUrl` in `src/content.ts` to `https://yourdomain.com` and push, so share previews use your domain.
+1. Add the domain to Cloudflare and switch its nameservers at your registrar. Wait until it shows **Active**.
+2. Open the `forge10-website` Worker → **Settings → Domains & Routes → Add → Custom domain**.
+3. Set `siteUrl` in `src/content.ts` to the new domain and redeploy, so canonical links, share previews and the
+   sitemap use it.
 
-### Before launch
+## Search engines
 
-The site currently tells search engines not to index it (`robots: { index: false, follow: false }` in `src/app/layout.tsx`), because placeholders are still in. Remove that line once the real content is in, then push.
+The site is indexable: `robots: index, follow`, a canonical URL, Open Graph and Twitter tags, `robots.txt` and
+`sitemap.xml` (generated from `src/app/robots.ts` and `src/app/sitemap.ts`), and Organization structured data.
