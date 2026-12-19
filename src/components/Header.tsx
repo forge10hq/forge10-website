@@ -64,7 +64,7 @@ export function Header() {
             </a>
           ))}
           <Btn href={site.links.demo} sh={3} className="bg-ember px-4 py-[9px] font-bold">
-            Try the demo
+            See the demo
           </Btn>
         </div>
 
@@ -99,7 +99,7 @@ export function Header() {
                 </a>
               ))}
               <Btn href={site.links.demo} sh={3} className="mt-5 self-start bg-ember px-4 py-3" onClick={() => setOpen(false)}>
-                Try the demo
+                See the demo
               </Btn>
             </div>
           </motion.div>

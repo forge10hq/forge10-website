@@ -12,8 +12,8 @@ export const site = {
   contactEmail: 'forge10hq@gmail.com',
 
   links: {
-    /** "Try the demo": the fictional demo role's published shortlist in the live app. */
-    demo: 'https://forge10-app.forge10hq.workers.dev/company/role?id=00000000-0000-4000-8000-00000000a001&tab=shortlist',
+    /** "See the demo": the animated demo shortlist on this page (end of "How it works"). */
+    demo: '#demo',
     linkedin: 'https://www.linkedin.com/company/forge10-ai',
   },
 
@@ -62,7 +62,6 @@ export const site = {
       statement: 'Top 10. Proven.',
       sub: 'This is what lands in your inbox. Every score opens the code and the interview transcript behind it.',
       label: 'Demo · fictional candidates',
-      cta: 'Open the demo shortlist',
     },
   },
 
@@ -107,7 +106,7 @@ export const site = {
   },
 };
 
-/** Fictional demo data, copied from the demo role in the live app. Always shown with a "demo" label. */
+/** Fictional demo data (the same fictional candidates as the app's demo role). Always shown with a "demo" label. */
 export const demoShortlist = {
   role: 'Junior Full-stack Developer',
   company: 'Demo startup',

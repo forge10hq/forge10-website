@@ -41,7 +41,7 @@ export function Footer() {
             AI work-trials for Indian startups. <span className="text-ember">{site.footer.kicker}</span>
           </p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 font-mono text-[13px] font-bold uppercase tracking-[0.06em]">
-            <a href={site.links.demo} className="text-paper">Try the demo</a>
+            <a href={site.links.demo} className="text-paper">See the demo</a>
             <a href={site.links.linkedin} className="text-paper" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href={mailto} className="text-paper">{site.contactEmail}</a>
           </nav>

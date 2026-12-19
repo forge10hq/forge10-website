@@ -25,7 +25,7 @@ All copy and every editable value live in **`src/content.ts`**. Change it, save,
 |---|---|
 | `siteUrl` | The live URL, no trailing slash. Used for the canonical link, share previews, `robots.txt` and `sitemap.xml`. |
 | `contactEmail` | Every email link (`forge10hq@gmail.com`). The site stays anonymous: no personal names, emails or profiles. |
-| `links.demo` | Where every "Try the demo" button goes. |
+| `links.demo` | Where every "See the demo" button goes (now `#demo`, the animated demo shortlist on the page). |
 | `links.linkedin` | The company LinkedIn page. |
 | `meta` | Page title and description (search results and share previews). |
 | `hero`, `problem`, `how`, `scoring`, `audience`, `pilot`, `footer` | The copy for each scene, in page order. |

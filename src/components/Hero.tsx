@@ -50,7 +50,7 @@ export function Hero() {
             <div className="rise flex flex-wrap items-center gap-4 pt-1" style={delay()}>
               <Magnetic>
                 <Btn href={site.links.demo} sh={5} spark className="bg-ember px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: '#F4EFE6' }}>
-                  Try the demo →
+                  See the demo
                 </Btn>
               </Magnetic>
               <Magnetic>

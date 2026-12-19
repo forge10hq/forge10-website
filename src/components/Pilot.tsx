@@ -38,7 +38,7 @@ export function Pilot() {
             </Magnetic>
             <Magnetic>
               <Btn href={site.links.demo} sh={5} className="bg-card px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: '#FF5B1F' }}>
-                Try the demo
+                See the demo
               </Btn>
             </Magnetic>
           </div>

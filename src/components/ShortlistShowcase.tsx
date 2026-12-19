@@ -1,7 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import { motion, useInView } from 'motion/react';
-import { site, demoShortlist as d } from '@/content';
+import { site, pilotMailto, demoShortlist as d } from '@/content';
 import { ScrollWords } from './fx/ScrollWords';
 import { Counter } from './fx/Counter';
 import { Magnetic } from './fx/Magnetic';
@@ -17,7 +17,7 @@ export function ShortlistShowcase() {
   const on = useInView(board, { once: true, amount: 0.2 });
 
   return (
-    <div className="mx-auto flex max-w-[1280px] flex-col gap-10 px-5 pb-28 pt-10 sm:px-8 lg:pt-24">
+    <div id="demo" className="mx-auto flex max-w-[1280px] scroll-mt-[72px] flex-col gap-10 px-5 pb-28 pt-10 sm:px-8 lg:pt-24">
       <div className="flex flex-col gap-4">
         <ScrollWords text={f.statement} className="text-[clamp(52px,11vw,168px)]" accentLast />
         <p className="m-0 max-w-[620px] text-[18px] leading-[1.5] text-smoke sm:text-[20px]">{f.sub}</p>
@@ -106,8 +106,8 @@ export function ShortlistShowcase() {
 
       <div className="flex flex-wrap items-center gap-4">
         <Magnetic>
-          <Btn href={site.links.demo} sh={5} spark className="bg-ember px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: '#F4EFE6' }}>
-            {f.cta} →
+          <Btn href={pilotMailto} sh={5} spark className="bg-ember px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: '#F4EFE6' }}>
+            {site.pilot.cta} →
           </Btn>
         </Magnetic>
       </div>
