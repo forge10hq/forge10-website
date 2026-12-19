@@ -1,29 +1,29 @@
-import { Nav } from '@/components/Nav';
+import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
-import { Ticker } from '@/components/Ticker';
+import { Marquee } from '@/components/Marquee';
+import { Problem } from '@/components/Problem';
 import { HowItWorks } from '@/components/HowItWorks';
-import { OldVsForge } from '@/components/OldVsForge';
-import { Builders } from '@/components/Builders';
-import { Startups } from '@/components/Startups';
-import { Season } from '@/components/Season';
-import { Faq } from '@/components/Faq';
-import { Join } from '@/components/Join';
+import { Scoring } from '@/components/Scoring';
+import { Audience } from '@/components/Audience';
+import { Pilot } from '@/components/Pilot';
 import { Footer } from '@/components/Footer';
+import { SmoothScroll } from '@/components/fx/SmoothScroll';
+import { Cursor } from '@/components/fx/Cursor';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-paper font-sans text-ink">
-      <Nav />
-      <main>
+      <SmoothScroll />
+      <Cursor />
+      <Header />
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <Ticker />
+        <Marquee />
+        <Problem />
         <HowItWorks />
-        <OldVsForge />
-        <Builders />
-        <Startups />
-        <Season />
-        <Faq />
-        <Join />
+        <Scoring />
+        <Audience />
+        <Pilot />
       </main>
       <Footer />
     </div>

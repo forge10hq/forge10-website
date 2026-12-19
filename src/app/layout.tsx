@@ -27,25 +27,28 @@ const space = Space_Grotesk({
 
 // Set in src/content.ts. The localhost fallback only applies if siteUrl is left empty.
 const siteUrl = site.siteUrl || 'http://localhost:3000';
-
-const title = 'Forge10: resume nahi, kaam bolta hai';
-const description =
-  'Forge10 runs hiring hackathons on real startup problems. Builders compete free, the top 10 go straight to interviews, and startups hire people who have already done the job.';
+const { title, description } = site.meta;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
-  // TEMPORARY: keep search engines out until placeholders are replaced. Remove before launch.
-  robots: { index: false, follow: false },
-  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
+  applicationName: 'Forge10',
+  keywords: ['AI work-trials', 'hiring', 'Indian startups', 'freshers', 'interns', 'skills-based hiring', 'AI interview', 'Forge10'],
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon-32.png', type: 'image/png', sizes: '32x32' }],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
   openGraph: {
     type: 'website',
+    url: '/',
     title,
     description,
     siteName: 'Forge10',
     locale: 'en_IN',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Forge10: where talent is forged' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Forge10: hire on real work, not resumes. AI work-trials for Indian startups.' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -53,6 +56,17 @@ export const metadata: Metadata = {
     description,
     images: ['/og-image.png'],
   },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Forge10',
+  url: siteUrl,
+  email: site.contactEmail,
+  logo: `${siteUrl}/apple-touch-icon.png`,
+  sameAs: [site.links.linkedin],
+  description,
 };
 
 export const viewport: Viewport = {
@@ -68,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${bricolage.variable} ${jetbrains.variable} ${space.variable}`}
     >
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

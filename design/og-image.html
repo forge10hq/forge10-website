@@ -1,26 +1,28 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
+<!-- Source for public/og-image.png (1200x630). Render it at 1200x630 and screenshot to regenerate. -->
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@700&display=block" rel="stylesheet">
 <style>
 html,body{margin:0}
-.og{width:1200px;height:630px;box-sizing:border-box;background-color:#F4EFE6;background-image:linear-gradient(#E4DCCE 1px,transparent 1px),linear-gradient(90deg,#E4DCCE 1px,transparent 1px);background-size:32px 32px;border:10px solid #16120F;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;color:#16120F;font-family:'JetBrains Mono',monospace}
-.top{display:flex;align-items:center;gap:20px}
-.mark{font-family:'Space Grotesk';font-weight:700;font-size:96px;letter-spacing:-0.04em;line-height:1}
-.mark span{background:#FF5B1F;padding:0 8px;margin-left:4px}
-h1{margin:0;font-family:'Bricolage Grotesque';font-weight:800;font-size:92px;line-height:.95;letter-spacing:-0.035em}
-h1 span{background:linear-gradient(transparent 56%,#FF5B1F 56%);padding:0 10px}
-.bottom{display:flex;justify-content:space-between;align-items:flex-end;font-size:26px;font-weight:700}
-.chip{background:#FF5B1F;border:3px solid #16120F;border-radius:6px;box-shadow:6px 6px 0 #16120F;padding:12px 20px;font-size:24px}
+.og{width:1200px;height:630px;box-sizing:border-box;background-color:#16120F;background-image:linear-gradient(#241e19 1px,transparent 1px),linear-gradient(90deg,#241e19 1px,transparent 1px);background-size:48px 48px;border:10px solid #16120F;outline:6px solid #FF5B1F;outline-offset:-22px;padding:62px 70px;display:flex;flex-direction:column;justify-content:space-between;color:#F4EFE6;font-family:'JetBrains Mono',monospace;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;gap:18px}
+.mark{font-family:'Space Grotesk';font-weight:700;font-size:64px;letter-spacing:-0.04em;line-height:1}
+.mark span{background:#FF5B1F;color:#16120F;padding:0 6px;margin-left:4px}
+h1{margin:0;font-family:'Bricolage Grotesque';font-weight:800;font-size:112px;line-height:.88;letter-spacing:-0.05em;text-transform:uppercase}
+h1 em{font-style:normal;color:#FF5B1F;display:block}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.chip{background:#FF5B1F;color:#16120F;border:3px solid #F4EFE6;border-radius:6px;box-shadow:6px 6px 0 #F4EFE6;padding:12px 20px;font-size:22px}
+.anvil{position:absolute;right:70px;top:34px;width:210px;height:210px}
 </style></head><body>
 <div class="og">
+  <svg class="anvil" viewBox="0 0 120 120"><path d="M30 50 H106 V64 H90 C84 64 80 68 80 74 V82 H92 V96 H28 V82 H40 V74 C40 68 36 64 30 64 C21 64 13 60 6 57 C13 53 21 50 30 50 Z" fill="#F4EFE6"/><rect x="52" y="43" width="32" height="7" rx="3.5" fill="#FF5B1F"/><g stroke="#FF5B1F" stroke-width="5" stroke-linecap="round"><line x1="68" y1="33" x2="68" y2="13"/><line x1="55" y1="35" x2="45" y2="21"/><line x1="81" y1="35" x2="91" y2="21"/></g></svg>
   <div class="top">
-    <svg width="104" height="104" viewBox="0 0 120 120"><path d="M30 50 H106 V64 H90 C84 64 80 68 80 74 V82 H92 V96 H28 V82 H40 V74 C40 68 36 64 30 64 C21 64 13 60 6 57 C13 53 21 50 30 50 Z" fill="#16120F"/><rect x="52" y="43" width="32" height="7" rx="3.5" fill="#FF5B1F"/><g stroke="#FF5B1F" stroke-width="7" stroke-linecap="round"><line x1="68" y1="33" x2="68" y2="13"/><line x1="55" y1="35" x2="45" y2="21"/><line x1="81" y1="35" x2="91" y2="21"/></g></svg>
     <div class="mark">FORGE<span>10</span></div>
   </div>
-  <h1>Where talent<br>is <span>forged.</span></h1>
+  <h1>Hire on real work.<em>Not resumes.</em></h1>
   <div class="bottom">
-    <div>// resume nahi, kaam bolta hai.</div>
-    <div class="chip">SEASON 01</div>
+    <div>AI work-trials for Indian startups</div>
+    <div class="chip">Free pilot</div>
   </div>
 </div>
 </body></html>

@@ -12,6 +12,7 @@
   --color-hairline: #d9d0c2;
   --color-stone: #a39a8f; /* dashed placeholder border */
   --color-ember: #ff5b1f;
+  --color-ember-ink: #b03a0a; /* ember-coloured text on paper/card (AA contrast) */
   --color-ash: #a8a29e; /* struck-out judge lines on ink */
   --color-smoke: #d6cfc5; /* body text on ink */
   --color-soot: #3a332e; /* footer rule */
@@ -61,19 +62,12 @@
   unicode-range: U+2190-21FF;
 }
 
-/* ── Base (mirrors the reference's <helmet> rules) ───────────────────── */
-/* The reference uses browser-default box sizing (content-box): max-width 1200px
-   is the content width, paddings sit outside. Undo Tailwind's border-box reset. */
-*,
-::before,
-::after {
-  box-sizing: revert;
-}
+/* ── Base ─────────────────────────────────────────────────────────────── */
 html {
   /* reference has no line-height reset: undo Tailwind preflight's 1.5 */
   line-height: normal;
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -107,17 +101,6 @@ a:hover {
 }
 
 @layer components {
-/* ── Highlighter ─────────────────────────────────────────────────────── */
-.hl {
-  background-image: linear-gradient(transparent 56%, #ff5b1f 56%);
-  background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 100% 100%;
-  padding: 0 6px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
 /* ── Neo-brutalist press: buttons and cards ──────────────────────────────
    --sh = resting shadow offset, --shc = shadow colour.
    Hover lifts 2px and grows the shadow 2px; press sinks into the shadow. */
@@ -161,22 +144,6 @@ a:hover {
   animation-play-state: paused;
 }
 
-/* ── Block cursor for typed labels ───────────────────────────────────── */
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-.cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1.05em;
-  margin-left: 2px;
-  vertical-align: -0.15em;
-  background: currentColor;
-  animation: blink 0.9s steps(1) infinite;
-}
-
 /* ── Footer "10": hot metal glow (opacity-only pulse on a blurred copy) ─ */
 @keyframes glow {
   0%,
@@ -207,60 +174,6 @@ a:hover {
   will-change: opacity;
 }
 
-/* ── Season 01 chip: slow pulse ──────────────────────────────────────── */
-@keyframes chip-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.06);
-  }
-}
-.chip-pulse {
-  animation: chip-pulse 2.4s ease-in-out infinite;
-}
-
-/* ── Forging… dots ───────────────────────────────────────────────────── */
-@keyframes dot {
-  0%,
-  20% {
-    opacity: 0;
-  }
-  30%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-.dots span {
-  animation: dot 1.4s infinite;
-}
-.dots span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-.dots span:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-/* ── Season 01 ticket stub (reference: moves below under 720px) ──────── */
-.stub {
-  transform-origin: 0 0;
-  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@media (hover: hover) {
-  .ticket:hover .stub {
-    transform: translateX(6px) rotate(2deg);
-  }
-}
-@media (max-width: 720px) {
-  .stub {
-    border-left: none !important;
-    border-top: 2px dashed #16120f !important;
-  }
-}
 
 }
 
@@ -346,22 +259,6 @@ a:hover {
   }
 }
 
-/* ── Highlighter draw ────────────────────────────────────────────────── */
-@keyframes hl-draw {
-  from {
-    background-size: 0% 100%;
-  }
-  to {
-    background-size: 100% 100%;
-  }
-}
-.hl-wait {
-  background-size: 0% 100%;
-}
-.hl-draw {
-  animation: hl-draw 620ms cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
 /* ── Hero load: words rise, Builder Pass drops in ────────────────────── */
 @keyframes rise {
   from {
@@ -377,28 +274,323 @@ a:hover {
   display: inline-block;
   animation: rise 520ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
-@keyframes drop {
-  0% {
-    opacity: 0;
-    transform: translateY(-160px) rotate(-9deg);
-  }
-  45% {
-    opacity: 1;
-    transform: translateY(14px) rotate(1deg);
-  }
-  65% {
-    transform: translateY(-6px) rotate(-3deg);
-  }
-  82% {
-    transform: translateY(2px) rotate(-1.6deg);
-  }
-  100% {
-    transform: rotate(-2deg);
+/* ══ Work-trials site: scenes, cursor, steps, mocks ═════════════════════ */
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 60;
+  background: #16120f;
+  color: #f4efe6;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 10px;
+}
+main:focus {
+  outline: none;
+}
+
+/* Scene backgrounds: square grid lines, no gradients in the visible design (CSS grid lines only). */
+.ink-grid {
+  background-image:
+    linear-gradient(#241e19 1px, transparent 1px),
+    linear-gradient(90deg, #241e19 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.paper-grid {
+  background-image:
+    linear-gradient(#e4dcce 1px, transparent 1px),
+    linear-gradient(90deg, #e4dcce 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Huge uppercase statements */
+.statement {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+[data-tone='paper'] .statement-accent {
+  background: #ff5b1f;
+  padding: 0.06em 0.08em 0;
+  margin-left: -0.04em;
+}
+[data-tone='ink'] .statement-accent {
+  color: #ff5b1f;
+}
+.ember-block {
+  display: inline-block;
+  line-height: 0.86;
+  background: #ff5b1f;
+  padding: 0.08em 0.08em 0;
+}
+
+/* Live dot */
+@keyframes live {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.6); opacity: 0.5; }
+}
+.live-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #ff5b1f;
+  animation: live 1.6s ease-in-out infinite;
+}
+
+/* Hero anvil: the bar breathes like hot metal and the sparks flicker, on a slow loop */
+@keyframes anvil-bar {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  45% { opacity: 0.7; transform: scale(1.06, 1.25); }
+}
+@keyframes anvil-sparks {
+  0%, 62%, 100% { opacity: 1; }
+  66% { opacity: 0.25; }
+  70% { opacity: 1; }
+  76% { opacity: 0.5; }
+  80% { opacity: 1; }
+}
+.hero-anvil .anvil-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: anvil-bar 2.6s ease-in-out infinite;
+}
+.hero-anvil .anvil-sparks {
+  animation: anvil-sparks 3.4s steps(1, end) infinite;
+}
+.scroll-cue {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+@keyframes cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-cue-line {
+  display: block;
+  width: 2px;
+  height: 36px;
+  background: #ff5b1f;
+  animation: cue 1.8s ease-in-out infinite;
+}
+
+/* Custom cursor (desktop, fine pointer; enabled by JS adding .has-cursor) */
+.cursor-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #ff5b1f;
+  border: 1.5px solid #16120f;
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px solid #16120f;
+  border-radius: 999px;
+  mix-blend-mode: difference;
+  border-color: #f4efe6;
+  transition: transform 120ms ease-out;
+}
+.has-cursor .cursor-dot,
+.has-cursor .cursor-ring {
+  opacity: 1;
+}
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+/* Magnetic CTAs and tilt cards */
+.magnetic {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* How it works: steps light up; on desktop only the current step shows its text */
+.step-num {
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.step-title {
+  transition: color 220ms ease;
+}
+.step-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.step-body > * {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 1023px) {
+  .step[data-seen='true'] .step-num {
+    background: #ff5b1f;
+    color: #16120f;
+    border-color: #ff5b1f;
   }
 }
-.drop-in {
-  transform: rotate(-2deg);
-  animation: drop 900ms cubic-bezier(0.3, 0.7, 0.4, 1) 250ms both;
+@media (min-width: 1024px) {
+  .step .step-title {
+    color: #a8a29e;
+  }
+  .step[data-past='true'] .step-num {
+    background: #ff5b1f;
+    color: #16120f;
+    border-color: #ff5b1f;
+  }
+  .step[data-current='true'] .step-num {
+    transform: scale(1.12);
+  }
+  .step[data-current='true'] .step-title {
+    color: #f4efe6;
+  }
+  .step .step-body {
+    grid-template-rows: 0fr;
+  }
+  .step[data-current='true'] .step-body {
+    grid-template-rows: 1fr;
+  }
+}
+
+/* Desktop mock stage: the active mock slides in, the others wait below */
+.mock-stage {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 380ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.mock-stage.is-active {
+  opacity: 1;
+  transform: none;
+}
+.mock-frame {
+  box-shadow: 10px 10px 0 #ff5b1f;
+}
+
+/* Mock micro-animations, played when the wrapper has data-on="true" */
+@keyframes mock-row-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mock-stamp {
+  0% { opacity: 0; transform: rotate(-8deg) scale(2.2); }
+  60% { opacity: 1; transform: rotate(-8deg) scale(0.92); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+@keyframes mock-pop {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mock-typing {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes mock-redact {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes mock-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes mock-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+[data-on='true'] .mock-row {
+  animation: mock-row-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+[data-on='true'] .mock-stamp {
+  animation: mock-stamp 520ms cubic-bezier(0.3, 1.4, 0.5, 1) 700ms both;
+}
+[data-on='true'] .mock-pop {
+  animation: mock-pop 420ms ease-out 900ms both;
+}
+[data-on='true'] .mock-typing {
+  animation: mock-typing 800ms steps(16, end) 200ms both;
+}
+[data-on='true'] .mock-redact {
+  transform-origin: left;
+  animation: mock-redact 420ms cubic-bezier(0.65, 0, 0.35, 1) 300ms both;
+}
+[data-on='true'] .mock-code {
+  animation: mock-pop 300ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+}
+.mock-hit {
+  background: rgba(255, 91, 31, 0.28);
+  box-shadow: inset 3px 0 0 #ff5b1f;
+}
+[data-on='true'] .mock-bar {
+  transform-origin: center;
+  animation: mock-bar 900ms ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -73ms);
+}
+[data-on='true'] .mock-fill {
+  transform-origin: left;
+  animation: mock-fill 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+}
+[data-on='true'] .mock-type {
+  animation: mock-pop 500ms ease-out 250ms both;
+}
+
+/* Score bars that grow when their board is in view */
+.bar-fill,
+.weight-fill {
+  transform-origin: left;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-on='false'] .bar-fill,
+[data-on='false'] .weight-fill {
+  transform: scaleX(0);
+}
+
+/* The resume's "+0", struck through */
+.strike-zero {
+  position: relative;
+  display: inline-block;
+  color: #5b534c;
+}
+.strike-zero::after {
+  content: '';
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 52%;
+  height: 0.09em;
+  background: #ff5b1f;
+  transform: rotate(-8deg);
 }
 
 /* ── Reduced motion: everything in its final state ───────────────────── */
@@ -407,18 +599,45 @@ a:hover {
     scroll-behavior: auto;
   }
   .marquee-track,
-  .chip-pulse,
   .logo-anim .logo-spark,
   .logo-anim .logo-bar,
   .logo-hover:hover .logo-sparks-hover,
   .logo-hover:hover .logo-bar-hover,
-  .hl-draw,
   .rise,
-  .drop-in,
-  .cursor,
-  .dots span,
-  .hot::before {
+  .hot::before,
+  .live-dot,
+  .hero-anvil .anvil-bar,
+  .hero-anvil .anvil-sparks,
+  .scroll-cue-line,
+  [data-on] .mock-row,
+  [data-on] .mock-stamp,
+  [data-on] .mock-pop,
+  [data-on] .mock-typing,
+  [data-on] .mock-redact,
+  [data-on] .mock-code,
+  [data-on] .mock-bar,
+  [data-on] .mock-fill,
+  [data-on] .mock-type {
     animation: none !important;
+  }
+  .mock-stage,
+  .step-num,
+  .step-body,
+  .magnetic,
+  .bar-fill,
+  .weight-fill {
+    transition: none !important;
+  }
+  [data-on='false'] .bar-fill,
+  [data-on='false'] .weight-fill {
+    transform: none;
+  }
+  .magnetic {
+    transform: none !important;
+  }
+  .sw-word {
+    opacity: 1 !important;
+    transform: none !important;
   }
   .hot::before {
     opacity: 0.5;
@@ -427,18 +646,8 @@ a:hover {
     stroke-dashoffset: 0;
     opacity: 1;
   }
-  .hl-wait {
-    background-size: 100% 100%;
-  }
-  .dots span {
-    opacity: 1;
-  }
   .nb,
-  .lift,
-  .stub {
+  .lift {
     transition: none;
-  }
-  .ticket:hover .stub {
-    transform: none;
   }
 }
