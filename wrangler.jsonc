@@ -1,9 +1,12 @@
 {
-  "name": "forge10",
+  // Marketing site: static export served as Cloudflare Workers static assets (no Worker code).
+  // Must match the live Worker's name, "forge10-website" (https://forge10-website.forge10hq.workers.dev).
+  // Deploy: npm run build && npx wrangler deploy. Ask the founders before deploying.
+  "name": "forge10-website",
   "compatibility_date": "2026-12-02",
-  // Static-assets-only Worker: no main script. `npm run build` writes the static export to ./out.
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
   }
 }
