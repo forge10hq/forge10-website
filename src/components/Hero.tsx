@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { site, pilotMailto } from '@/content';
 import { Btn } from './Btn';
 import { Magnetic } from './fx/Magnetic';
+import { Embers } from './fx/Embers';
 import { SparkField } from './fx/SparkField';
 
 /**
@@ -20,8 +21,10 @@ export function Hero() {
   const delay = () => ({ animationDelay: `${80 + n++ * 70}ms` });
 
   return (
-    <section ref={ref} id="top" aria-label="Forge10" className="on-ink relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink text-paper">
+    <section ref={ref} id="top" aria-label="Forge10" className="on-ink relative isolate flex min-h-[100svh] items-center overflow-hidden bg-paper text-ink">
       <motion.div aria-hidden="true" className="ink-grid absolute inset-[-140px_0_0_0] -z-10" style={{ y: gridY }} />
+      <div aria-hidden="true" className="hero-glow absolute inset-0 -z-10" />
+      <Embers className="pointer-events-none absolute inset-0 -z-10 size-full" />
 
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-5 pb-14 pt-[100px] sm:px-8 lg:pb-16">
         <motion.div style={{ y: textY }} className="relative z-10 flex flex-col items-start gap-6">
@@ -49,12 +52,12 @@ export function Hero() {
             </p>
             <div className="rise flex flex-wrap items-center gap-4 pt-1" style={delay()}>
               <Magnetic>
-                <Btn href={site.links.demo} sh={5} spark className="bg-ember px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: '#F4EFE6' }}>
+                <Btn href={site.links.demo} sh={5} spark className="bg-ember text-coal px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: 'var(--color-shade)' }}>
                   See the demo
                 </Btn>
               </Magnetic>
               <Magnetic>
-                <Btn href={pilotMailto} sh={5} className="bg-card px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: '#FF5B1F' }}>
+                <Btn href={pilotMailto} sh={5} className="bg-card px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: '#F97316' }}>
                   Run a free pilot
                 </Btn>
               </Magnetic>
@@ -67,9 +70,9 @@ export function Hero() {
           <motion.div style={{ y: anvilY }} className="relative mx-auto aspect-square w-full max-w-[260px] sm:max-w-[340px] lg:-mt-24 lg:max-w-[400px]" aria-hidden="true">
             <SparkField className="absolute inset-0 h-full w-full" x0={0.44} x1={0.69} emitY={0.37} />
             <svg viewBox="0 0 120 120" className="hero-anvil relative h-full w-full">
-              <path d="M30 50 H106 V64 H90 C84 64 80 68 80 74 V82 H92 V96 H28 V82 H40 V74 C40 68 36 64 30 64 C21 64 13 60 6 57 C13 53 21 50 30 50 Z" fill="#F4EFE6" />
-              <rect className="anvil-bar" x="52" y="43" width="32" height="7" rx="3.5" fill="#FF5B1F" />
-              <g className="anvil-sparks" stroke="#FF5B1F" strokeWidth="5" strokeLinecap="round">
+              <path d="M30 50 H106 V64 H90 C84 64 80 68 80 74 V82 H92 V96 H28 V82 H40 V74 C40 68 36 64 30 64 C21 64 13 60 6 57 C13 53 21 50 30 50 Z" fill="var(--color-ink)" />
+              <rect className="anvil-bar" x="52" y="43" width="32" height="7" rx="3.5" fill="#F97316" />
+              <g className="anvil-sparks" stroke="#F97316" strokeWidth="5" strokeLinecap="round">
                 <line x1="68" y1="33" x2="68" y2="13" />
                 <line x1="55" y1="35" x2="45" y2="21" />
                 <line x1="81" y1="35" x2="91" y2="21" />

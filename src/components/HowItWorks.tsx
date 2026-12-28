@@ -73,7 +73,7 @@ function Step({ i, past, current, title, body }: { i: number; past: boolean; cur
   const Mock = MOCKS[i];
   return (
     <li ref={ref} data-past={past} data-current={current} data-seen={seen} className="step relative grid grid-cols-[40px_1fr] gap-x-4 py-3 lg:py-[10px]">
-      <span className="step-num relative z-10 grid size-[40px] place-items-center rounded-chip border-2 border-paper bg-ink font-mono text-[15px] font-bold text-paper">
+      <span className="step-num relative z-10 grid size-[40px] place-items-center rounded-chip border-2 border-line bg-paper font-mono text-[15px] font-bold text-ink">
         {i + 1}
       </span>
       <div className="flex flex-col gap-1 pt-[6px]">

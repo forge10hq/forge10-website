@@ -70,7 +70,7 @@ const jsonLd = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F4EFE6',
+  themeColor: '#0a0a0a',
   width: 'device-width',
   initialScale: 1,
 };
@@ -79,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      style={{ colorScheme: 'dark' }}
       className={`${bricolage.variable} ${jetbrains.variable} ${space.variable}`}
     >
       <body>
