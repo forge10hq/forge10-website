@@ -23,18 +23,18 @@ export function ShortlistShowcase() {
         <p className="m-0 max-w-[620px] text-[18px] leading-[1.5] text-smoke sm:text-[20px]">{f.sub}</p>
       </div>
 
-      <div ref={board} data-on={on} className="showcase rounded-card border-2 border-paper bg-paper p-4 text-ink sm:p-7" style={{ boxShadow: '10px 10px 0 #FF5B1F' }}>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink pb-4">
+      <div ref={board} data-on={on} className="showcase rounded-card border-2 border-line bg-paper p-4 text-ink sm:p-7" style={{ boxShadow: '10px 10px 0 #F97316' }}>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-line pb-4">
           <div>
             <p className="m-0 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-muted">{d.company} · shortlist</p>
             <p className="m-0 font-display text-[24px] font-extrabold tracking-[-0.02em] sm:text-[28px]">{d.role}</p>
           </div>
-          <span className="rounded-chip border-2 border-ink bg-ember px-3 py-1 font-mono text-[12px] font-bold uppercase tracking-[0.08em]">{f.label}</span>
+          <span className="rounded-chip border-2 border-line bg-ember text-coal px-3 py-1 font-mono text-[12px] font-bold uppercase tracking-[0.08em]">{f.label}</span>
         </div>
 
         <dl className="m-0 grid grid-cols-2 gap-3 py-5 sm:grid-cols-4">
           {d.funnel.map((x, i) => (
-            <div key={x.label} className={`rounded-btn border-2 border-ink p-3 ${i === d.funnel.length - 1 ? 'bg-ember' : 'bg-card'}`}>
+            <div key={x.label} className={`rounded-btn border-2 border-line p-3 ${i === d.funnel.length - 1 ? 'bg-ember text-coal' : 'bg-card'}`}>
               <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.08em]">{x.label}</dt>
               <dd className="m-0 font-display text-[34px] font-extrabold leading-none tracking-[-0.03em]">
                 <Counter to={x.value} duration={1} />
@@ -50,7 +50,7 @@ export function ShortlistShowcase() {
               initial={{ opacity: 0, y: 28 }}
               animate={on ? { opacity: 1, y: 0 } : undefined}
               transition={{ type: 'spring', stiffness: 260, damping: 26, delay: 0.1 + i * 0.12 }}
-              className="lift flex flex-col gap-3 rounded-card border-2 border-ink bg-card p-5"
+              className="lift flex flex-col gap-3 rounded-card border-2 border-line bg-card p-5"
               style={{ ['--sh' as string]: '5px' }}
             >
               <div className="flex items-start justify-between gap-3">
@@ -66,7 +66,7 @@ export function ShortlistShowcase() {
                 {c.scores.map((s, k) => (
                   <li key={k} className="grid grid-cols-[1fr_96px_26px] items-center gap-2 text-[13px]">
                     <span>{d.scoreLabels[k]}</span>
-                    <span className="h-[10px] overflow-hidden rounded-full border-2 border-ink bg-paper">
+                    <span className="h-[10px] overflow-hidden rounded-full border-2 border-line bg-paper">
                       <span className="bar-fill block h-full bg-ember" style={{ width: `${s}%`, transitionDelay: `${0.25 + i * 0.12 + k * 0.08}s` }} />
                     </span>
                     <span className="text-right font-mono text-[12px] font-bold">{s}</span>
@@ -92,7 +92,7 @@ export function ShortlistShowcase() {
               transition={{ type: 'spring', stiffness: 300, damping: 30, delay: 0.55 + i * 0.07 }}
               className="grid grid-cols-[34px_1fr_auto] items-center gap-3 border-b-2 border-dotted border-hairline py-[10px] text-[14px] sm:grid-cols-[34px_160px_1fr_auto]"
             >
-              <span className="grid size-[28px] place-items-center rounded-chip border-2 border-ink font-mono text-[12px] font-bold">{c.rank}</span>
+              <span className="grid size-[28px] place-items-center rounded-chip border-2 border-line font-mono text-[12px] font-bold">{c.rank}</span>
               <span className="font-semibold">{c.name}</span>
               <span className="hidden text-body sm:block">{c.note}</span>
               <span className="font-mono text-[14px] font-bold">{c.overall}</span>
@@ -106,7 +106,7 @@ export function ShortlistShowcase() {
 
       <div className="flex flex-wrap items-center gap-4">
         <Magnetic>
-          <Btn href={pilotMailto} sh={5} spark className="bg-ember px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: '#F4EFE6' }}>
+          <Btn href={pilotMailto} sh={5} spark className="bg-ember text-coal px-6 py-[15px] text-[17px] font-bold" style={{ ['--shc' as string]: 'var(--color-shade)' }}>
             {site.pilot.cta} →
           </Btn>
         </Magnetic>

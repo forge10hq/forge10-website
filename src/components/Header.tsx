@@ -40,7 +40,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-ink bg-paper">
+    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-line bg-paper">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -53,7 +53,7 @@ export function Header() {
         <a href="#top" className="logo-hover flex items-center gap-2 hover:no-underline" aria-label="Forge10, back to top">
           <Logo animated size={scrolled ? 32 : 38} />
           <span className="font-wordmark text-[22px] font-bold tracking-[-0.04em] sm:text-[24px]">
-            FORGE<span className="ml-[2px] bg-ember px-[3px]">10</span>
+            FORGE<span className="ml-[2px] bg-ember text-coal px-[3px]">10</span>
           </span>
         </a>
 
@@ -63,14 +63,14 @@ export function Header() {
               {l.label}
             </a>
           ))}
-          <Btn href={site.links.demo} sh={3} className="bg-ember px-4 py-[9px] font-bold">
+          <Btn href={site.links.demo} sh={3} className="bg-ember text-coal px-4 py-[9px] font-bold">
             See the demo
           </Btn>
         </div>
 
         <button
           type="button"
-          className="nb min-h-[44px] rounded-btn border-2 border-ink bg-card px-[14px] font-mono text-[13px] font-bold uppercase tracking-[0.04em] min-[900px]:hidden"
+          className="nb min-h-[44px] rounded-btn border-2 border-line bg-card px-[14px] font-mono text-[13px] font-bold uppercase tracking-[0.04em] min-[900px]:hidden"
           style={{ ['--sh' as string]: '3px' }}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -90,15 +90,15 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ type: 'spring', stiffness: 520, damping: 34 }}
-            className="absolute inset-x-0 top-full border-b-2 border-ink bg-paper min-[900px]:hidden"
+            className="absolute inset-x-0 top-full border-b-2 border-line bg-paper min-[900px]:hidden"
           >
             <div className="flex flex-col px-5 pb-6 pt-2 font-mono text-[15px] font-bold uppercase tracking-[0.04em]">
               {links.map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b-2 border-ink py-4">
+                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b-2 border-line py-4">
                   {l.label}
                 </a>
               ))}
-              <Btn href={site.links.demo} sh={3} className="mt-5 self-start bg-ember px-4 py-3" onClick={() => setOpen(false)}>
+              <Btn href={site.links.demo} sh={3} className="mt-5 self-start bg-ember text-coal px-4 py-3" onClick={() => setOpen(false)}>
                 See the demo
               </Btn>
             </div>

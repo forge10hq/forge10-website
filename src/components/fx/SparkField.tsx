@@ -59,7 +59,7 @@ export function SparkField({ className = '', x0 = 0.42, x1 = 0.7, emitY = 0.62, 
         p.y += p.vy * dt;
         const t = 1 - p.life / p.max;
         ctx.globalAlpha = Math.max(t, 0);
-        ctx.fillStyle = p.hot ? '#FFD2B8' : '#FF5B1F';
+        ctx.fillStyle = p.hot ? '#FBBF24' : '#F97316';
         const sz = p.size * (0.4 + 0.6 * t);
         ctx.fillRect(p.x - sz / 2, p.y - sz / 2, sz, sz);
       }

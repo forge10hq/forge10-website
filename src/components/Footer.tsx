@@ -34,16 +34,16 @@ export function Footer() {
   };
 
   return (
-    <footer ref={ref} className="on-ink overflow-hidden bg-ink text-paper">
+    <footer ref={ref} className="on-ink overflow-hidden bg-paper text-ink">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 pb-8 pt-16 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <p className="m-0 max-w-[560px] font-display text-[28px] font-extrabold leading-[1.1] tracking-[-0.02em] sm:text-[36px]">
             AI work-trials for Indian startups. <span className="text-ember">{site.footer.kicker}</span>
           </p>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 font-mono text-[13px] font-bold uppercase tracking-[0.06em]">
-            <a href={site.links.demo} className="text-paper">See the demo</a>
-            <a href={site.links.linkedin} className="text-paper" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href={mailto} className="text-paper">{site.contactEmail}</a>
+            <a href={site.links.demo} className="text-ink">See the demo</a>
+            <a href={site.links.linkedin} className="text-ink" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href={mailto} className="text-ink">{site.contactEmail}</a>
           </nav>
         </div>
 

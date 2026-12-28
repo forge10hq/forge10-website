@@ -2,20 +2,24 @@
 
 /* ── Design tokens (from design-reference.dc.html) ───────────────────── */
 @theme inline {
-  --color-paper: #f4efe6;
-  --color-paper-2: #ebe4d8;
-  --color-card: #fffdf8;
-  --color-ink: #16120f;
-  --color-body: #3f3833;
-  --color-muted: #5b534c;
-  --color-grid: #e4dcce;
-  --color-hairline: #d9d0c2;
-  --color-stone: #a39a8f; /* dashed placeholder border */
-  --color-ember: #ff5b1f;
-  --color-ember-ink: #b03a0a; /* ember-coloured text on paper/card (AA contrast) */
-  --color-ash: #a8a29e; /* struck-out judge lines on ink */
-  --color-smoke: #d6cfc5; /* body text on ink */
-  --color-soot: #3a332e; /* footer rule */
+  /* "Forge at night": same values as the app (~/Desktop/forge10-app/app/globals.css). */
+  --color-paper: #0a0a0a; /* background */
+  --color-paper-2: #1d1916;
+  --color-card: #141110;
+  --color-coal: #0a0a0a; /* text on ember fills */
+  --color-ink: #f6f0e8; /* text */
+  --color-body: #d5ccc2;
+  --color-muted: #a89e94;
+  --color-grid: #171412;
+  --color-hairline: #37302b;
+  --color-line: #75675b; /* borders, 3:1 on the background */
+  --color-shade: #2a211b; /* hard shadows */
+  --color-stone: #8a8077;
+  --color-ember: #f97316;
+  --color-ember-ink: #fb923c;
+  --color-ash: #a8a29e;
+  --color-smoke: #d6cfc5;
+  --color-soot: #3a332e;
 
   /* "Arrows *" faces sit before next/font's metric fallback so "→" (missing from
      every Google subset) renders from a system font, as in the reference. */
@@ -29,12 +33,12 @@
   --radius-card: 8px;
   --radius-badge: 10px;
 
-  --shadow-hard-3: 3px 3px 0 #16120f;
-  --shadow-hard-4: 4px 4px 0 #16120f;
-  --shadow-hard-5: 5px 5px 0 #16120f;
-  --shadow-hard-6: 6px 6px 0 #16120f;
-  --shadow-hard-8: 8px 8px 0 #16120f;
-  --shadow-ember-8: 8px 8px 0 #ff5b1f;
+  --shadow-hard-3: 3px 3px 0 #2a211b;
+  --shadow-hard-4: 4px 4px 0 #2a211b;
+  --shadow-hard-5: 5px 5px 0 #2a211b;
+  --shadow-hard-6: 6px 6px 0 #2a211b;
+  --shadow-hard-8: 8px 8px 0 #2a211b;
+  --shadow-ember-8: 8px 8px 0 #f97316;
 }
 
 @font-face {
@@ -72,15 +76,15 @@ html {
 }
 body {
   margin: 0;
-  background: #f4efe6;
-  color: #16120f;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-optical-sizing: auto;
   overflow-x: clip;
 }
 @layer base {
 a {
-  color: #16120f;
+  color: var(--color-ink);
   text-decoration: none;
 }
 a:hover {
@@ -90,14 +94,8 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid #16120f;
+  outline: 2px solid var(--color-ember-ink);
   outline-offset: 3px;
-}
-.on-ink :focus-visible {
-  outline-color: #f4efe6;
-}
-.on-ink .on-paper :focus-visible {
-  outline-color: #16120f;
 }
 
 @layer components {
@@ -106,7 +104,7 @@ a:hover {
    Hover lifts 2px and grows the shadow 2px; press sinks into the shadow. */
 .nb,
 .lift {
-  box-shadow: var(--sh, 0px) var(--sh, 0px) 0 var(--shc, #16120f);
+  box-shadow: var(--sh, 0px) var(--sh, 0px) 0 var(--shc, var(--color-shade));
   transition:
     transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -122,12 +120,12 @@ a:hover {
   .nb:hover,
   .lift:hover {
     transform: translate(-2px, -2px);
-    box-shadow: calc(var(--sh, 0px) + 2px) calc(var(--sh, 0px) + 2px) 0 var(--shc, #16120f);
+    box-shadow: calc(var(--sh, 0px) + 2px) calc(var(--sh, 0px) + 2px) 0 var(--shc, var(--color-shade));
   }
 }
 .nb:active {
   transform: translate(max(var(--sh, 0px), 2px), max(var(--sh, 0px), 2px));
-  box-shadow: 0 0 0 var(--shc, #16120f);
+  box-shadow: 0 0 0 var(--shc, var(--color-shade));
   transition-duration: 60ms;
 }
 
@@ -165,9 +163,9 @@ a:hover {
   inset: 0;
   color: transparent;
   text-shadow:
-    0 0 18px #ff5b1f,
-    0 0 48px #ff5b1f,
-    0 0 90px rgba(255, 91, 31, 0.7);
+    0 0 18px #f97316,
+    0 0 48px #f97316,
+    0 0 90px rgba(249, 115, 22, 0.7);
   animation: glow 3.2s ease-in-out infinite;
   pointer-events: none;
   z-index: -1;
@@ -270,8 +268,12 @@ a:hover {
     transform: none;
   }
 }
+@layer components {
+  .rise {
+    display: inline-block; /* layered, so a flex utility on the same element wins */
+  }
+}
 .rise {
-  display: inline-block;
   animation: rise 520ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
 /* ══ Work-trials site: scenes, cursor, steps, mocks ═════════════════════ */
@@ -281,8 +283,8 @@ a:hover {
   left: 12px;
   top: -60px;
   z-index: 60;
-  background: #16120f;
-  color: #f4efe6;
+  background: var(--color-ember);
+  color: var(--color-coal);
   padding: 10px 14px;
   border-radius: 6px;
   font-family: var(--font-mono);
@@ -299,15 +301,19 @@ main:focus {
 /* Scene backgrounds: square grid lines, no gradients in the visible design (CSS grid lines only). */
 .ink-grid {
   background-image:
-    linear-gradient(#241e19 1px, transparent 1px),
-    linear-gradient(90deg, #241e19 1px, transparent 1px);
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 .paper-grid {
   background-image:
-    linear-gradient(#e4dcce 1px, transparent 1px),
-    linear-gradient(90deg, #e4dcce 1px, transparent 1px);
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+.hero-glow {
+  background: radial-gradient(60% 50% at 70% 108%, rgb(249 115 22 / 0.28), transparent 70%);
 }
 
 /* Huge uppercase statements */
@@ -320,17 +326,19 @@ main:focus {
   letter-spacing: -0.05em;
 }
 [data-tone='paper'] .statement-accent {
-  background: #ff5b1f;
+  color: var(--color-coal);
+  background: #f97316;
   padding: 0.06em 0.08em 0;
   margin-left: -0.04em;
 }
 [data-tone='ink'] .statement-accent {
-  color: #ff5b1f;
+  color: #f97316;
 }
 .ember-block {
+  color: var(--color-coal);
   display: inline-block;
   line-height: 0.86;
-  background: #ff5b1f;
+  background: #f97316;
   padding: 0.08em 0.08em 0;
 }
 
@@ -344,7 +352,7 @@ main:focus {
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: #ff5b1f;
+  background: #f97316;
   animation: live 1.6s ease-in-out infinite;
 }
 
@@ -383,7 +391,7 @@ main:focus {
   display: block;
   width: 2px;
   height: 36px;
-  background: #ff5b1f;
+  background: #f97316;
   animation: cue 1.8s ease-in-out infinite;
 }
 
@@ -406,17 +414,17 @@ main:focus {
   width: 8px;
   height: 8px;
   margin: -4px 0 0 -4px;
-  background: #ff5b1f;
-  border: 1.5px solid #16120f;
+  background: #f97316;
+  border: 1.5px solid var(--color-coal);
 }
 .cursor-ring {
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  border: 2px solid #16120f;
+  border: 2px solid var(--color-ink);
   border-radius: 999px;
   mix-blend-mode: difference;
-  border-color: #f4efe6;
+  border-color: var(--color-ink);
   transition: transform 120ms ease-out;
 }
 .has-cursor .cursor-dot,
@@ -453,25 +461,25 @@ main:focus {
 }
 @media (max-width: 1023px) {
   .step[data-seen='true'] .step-num {
-    background: #ff5b1f;
-    color: #16120f;
-    border-color: #ff5b1f;
+    background: #f97316;
+    color: var(--color-coal);
+    border-color: #f97316;
   }
 }
 @media (min-width: 1024px) {
   .step .step-title {
-    color: #a8a29e;
+    color: var(--color-ash);
   }
   .step[data-past='true'] .step-num {
-    background: #ff5b1f;
-    color: #16120f;
-    border-color: #ff5b1f;
+    background: #f97316;
+    color: var(--color-coal);
+    border-color: #f97316;
   }
   .step[data-current='true'] .step-num {
     transform: scale(1.12);
   }
   .step[data-current='true'] .step-title {
-    color: #f4efe6;
+    color: var(--color-ink);
   }
   .step .step-body {
     grid-template-rows: 0fr;
@@ -493,7 +501,7 @@ main:focus {
   transform: none;
 }
 .mock-frame {
-  box-shadow: 10px 10px 0 #ff5b1f;
+  box-shadow: 10px 10px 0 #f97316;
 }
 
 /* Mock micro-animations, played when the wrapper has data-on="true" */
@@ -548,8 +556,8 @@ main:focus {
   animation-delay: calc(var(--i, 0) * 70ms + 200ms);
 }
 .mock-hit {
-  background: rgba(255, 91, 31, 0.28);
-  box-shadow: inset 3px 0 0 #ff5b1f;
+  background: rgba(249, 115, 22, 0.28);
+  box-shadow: inset 3px 0 0 #f97316;
 }
 [data-on='true'] .mock-bar {
   transform-origin: center;
@@ -580,7 +588,7 @@ main:focus {
 .strike-zero {
   position: relative;
   display: inline-block;
-  color: #5b534c;
+  color: var(--color-muted);
 }
 .strike-zero::after {
   content: '';
@@ -589,7 +597,7 @@ main:focus {
   right: -6%;
   top: 52%;
   height: 0.09em;
-  background: #ff5b1f;
+  background: #f97316;
   transform: rotate(-8deg);
 }
 

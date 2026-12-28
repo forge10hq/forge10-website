@@ -26,7 +26,7 @@ export function Btn({ href, children, sh = 0, spark, className = '', style, aria
       href={href}
       aria-label={ariaLabel}
       onClick={handle}
-      className={`nb border-2 border-ink rounded-btn ${className}`}
+      className={`nb border-2 border-line rounded-btn ${className}`}
       style={{ ['--sh' as string]: `${sh}px`, ...style }}
     >
       {children}
@@ -35,6 +35,6 @@ export function Btn({ href, children, sh = 0, spark, className = '', style, aria
 }
 
 /** The primary large CTA from the reference: ember, 5px shadow, 15px 24px, 700 17px. */
-export const primaryCta = 'bg-ember px-6 py-[15px] font-bold text-[17px]';
+export const primaryCta = 'bg-ember text-coal px-6 py-[15px] font-bold text-[17px]';
 /** The secondary large CTA: card bg, no shadow, 600 17px. */
 export const secondaryCta = 'bg-card px-6 py-[15px] font-semibold text-[17px]';
